@@ -1,0 +1,14 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Temporary working files
+temp/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/

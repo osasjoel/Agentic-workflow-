@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @page { size: A4; margin: 0; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10.5pt;
+      color: #1e1e2e;
+      background: #ffffff;
+    }
+
+    /* ── Page wrapper ── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 14mm 16mm 10mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      padding-bottom: 22px;
+      border-bottom: 2px solid #e0e4eb;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 26pt;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .header .subtitle {
+      font-size: 9.5pt;
+      color: #6b7280;
+      margin-top: 7px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #4b5563;
+      margin-bottom: 10px;
+    }
+
+    /* ── Summary ── */
+    .summary-block {
+      background: #f8f9fb;
+      border: 1px solid #e5e7eb;
+      border-left: 3px solid #2563eb;
+      border-radius: 4px;
+      padding: 14px 18px;
+      font-size: 10pt;
+      line-height: 1.7;
+      color: #374151;
+      margin-bottom: 30px;
+    }
+
+    .summary-block ul {
+      margin-left: 18px;
+      margin-top: 2px;
+    }
+
+    .summary-block li {
+      margin-bottom: 5px;
+    }
+
+    /* ── Table ── */
+    .table-section {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+    }
+
+    thead tr {
+      background-color: #1e3a5f;
+      color: #ffffff;
+    }
+
+    thead th {
+      padding: 10px 13px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 9pt;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:nth-child(odd)  { background-color: #f9fafb; }
+    tbody tr:nth-child(even) { background-color: #ffffff; }
+
+    tbody td {
+      padding: 8px 13px;
+      border-bottom: 1px solid #e5e7eb;
+      color: #374151;
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 28px;
+      padding-top: 10px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5pt;
+      color: #9ca3af;
+    }
+
+    .footer .company {
+      font-weight: 600;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="header">
+      <h1>{{TITLE}}</h1>
+      <div class="subtitle">Generated on {{GENERATED_DATE}}</div>
+    </div>
+
+    <div class="section-label">Summary</div>
+    <div class="summary-block">{{SUMMARY}}</div>
+
+    <div class="table-section">
+      <div class="section-label">Report Data</div>
+      <table>
+        <thead>
+          <tr>{{TABLE_HEADERS}}</tr>
+        </thead>
+        <tbody>
+          {{TABLE_ROWS}}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      <span class="company">AI Agency</span>
+      <span>{{GENERATED_DATE}}</span>
+      <span>Page 1 &nbsp;·&nbsp; Confidential</span>
+    </div>
+
+  </div>
+</body>
+</html>
